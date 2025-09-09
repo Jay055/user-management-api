@@ -25,7 +25,19 @@ export const getUserById = async (req: Request, res: Response): Promise<void> =>
 
 export const getUsers = async (req: Request, res: Response): Promise<void> => {
     try {
-        const users = await User.find({ age: { $gt: 21 } })
+        const { minAge } = req.query
+        const filter: Record<string, unknown> = {}
+
+        if (minAge !== undefined) {
+            const age = Number(minAge)
+            if (Number.isNaN(age) || age < 0) {
+                res.status(400).json({ error: 'minAge must be a non-negative number' })
+                return
+            }
+            filter.age = { $gt: age }
+        }
+
+        const users = await User.find(filter)
         res.status(200).json(users)
     } catch (err) {
         console.error(err)

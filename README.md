@@ -23,3 +23,13 @@ $ docker compose up -d --build
 ```
 
 API can be accessed at http://localhost:3000
+
+## Live Demo
+
+Deployed on AWS EC2:
+
+* List users (>21):
+http://52.90.31.84:3000/users
+
+* Get single user (>21):
+http://52.90.31.84:3000/users/68c01e1df98d81d66f13737b
